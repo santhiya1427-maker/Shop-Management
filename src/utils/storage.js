@@ -17,7 +17,6 @@ export function getDefaultState() {
     billSequence: 1,
   };
 }
-
 function mergeUniqueStrings(defaults, existing) {
   const seen = new Set();
   const result = [];

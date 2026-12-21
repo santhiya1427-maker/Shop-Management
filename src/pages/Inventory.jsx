@@ -6,7 +6,6 @@ import DataTable from '../components/DataTable';
 import ConfirmModal from '../components/ConfirmModal';
 import { formatINR, parsePositiveAmount } from '../utils/currency';
 import { validatePositiveAmount, validateRequiredText } from '../utils/validation';
-
 const INITIAL_FORM = {
   category: '',
   name: '',
