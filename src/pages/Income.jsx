@@ -931,22 +931,32 @@ export default function Income({
             <option value="Other Income">Other Income</option>
           </select>
 
-          <input
-            type="date"
-            className="input filter-bar__date"
-            value={fromDate}
-            onChange={(e) => setFromDate(e.target.value)}
-            aria-label="From date"
-            title="From date"
-          />
-          <input
-            type="date"
-            className="input filter-bar__date"
-            value={toDate}
-            onChange={(e) => setToDate(e.target.value)}
-            aria-label="To date"
-            title="To date"
-          />
+          <div className="filter-bar__date-range">
+            <div className="filter-bar__date-field">
+              <label className="filter-bar__date-label" htmlFor="income-history-from-date">
+                From Date
+              </label>
+              <input
+                id="income-history-from-date"
+                type="date"
+                className="input filter-bar__date"
+                value={fromDate}
+                onChange={(e) => setFromDate(e.target.value)}
+              />
+            </div>
+            <div className="filter-bar__date-field">
+              <label className="filter-bar__date-label" htmlFor="income-history-to-date">
+                To Date
+              </label>
+              <input
+                id="income-history-to-date"
+                type="date"
+                className="input filter-bar__date"
+                value={toDate}
+                onChange={(e) => setToDate(e.target.value)}
+              />
+            </div>
+          </div>
 
           {hasActiveFilters && (
             <button

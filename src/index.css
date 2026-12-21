@@ -1265,7 +1265,7 @@ a {
 /* --- Filters & Tables --- */
 .filter-bar {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 10px;
   margin-bottom: 16px;
 }
@@ -1279,9 +1279,31 @@ a {
   min-width: 160px;
 }
 
-.filter-bar__date {
-  width: auto;
+.filter-bar__date-range {
+  display: flex;
+  flex: 1 1 310px;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.filter-bar__date-field {
+  display: flex;
+  flex: 1 1 150px;
+  flex-direction: column;
+  gap: 4px;
   min-width: 150px;
+}
+
+.filter-bar__date-label {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.filter-bar__date {
+  width: 100%;
+  min-width: 0;
 }
 
 .total-pill {
