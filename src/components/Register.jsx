@@ -218,8 +218,6 @@ export default function Register({ onRegister, onNavigateLogin, onRegistered }) 
             Sign in
           </a>
         </p>
-
-        <ShopFooter variant="compact" />
       </section>
     </main>
   );
