@@ -18,6 +18,11 @@ export function isValidIndianMobile(rawPhone) {
   return normalizeIndianPhone(rawPhone) !== '';
 }
 
+export function isValidEmail(rawEmail) {
+  const value = String(rawEmail || '').trim();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
 export function validateCategoryName(name) {
   const trimmed = (name || '').trim();
   if (!trimmed) return 'Category name is required.';

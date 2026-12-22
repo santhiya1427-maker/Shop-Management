@@ -3,9 +3,11 @@ import { formatINR } from './currency.js';
 import { formatDate } from './dates.js';
 import { normalizeIndianPhone } from './validation.js';
 
-export function buildBillSummaryText(bill) {
+export function buildBillSummaryText(bill, shopProfile = SHOP_CONFIG) {
+  const shop = { ...SHOP_CONFIG, ...shopProfile };
   const lines = [
-    `*${SHOP_CONFIG.name}*`,
+    `*${shop.name}*`,
+    ...(shop.phone ? [`Phone: ${shop.phone}`] : []),
     `Bill No: ${bill.billNumber}`,
     `Date: ${formatDate(bill.date)}`,
     '--------------------------------',
@@ -32,17 +34,19 @@ export function buildBillSummaryText(bill) {
   lines.push('--------------------------------');
   lines.push(`*Total Amount: ${formatINR(bill.totalAmount)}*`);
   lines.push('');
-  lines.push(`Thank you for shopping with ${SHOP_CONFIG.name}!`);
+  lines.push(`Thank you for shopping with ${shop.name}!`);
+  if (shop.address) lines.push(shop.address);
+  if (shop.email) lines.push(shop.email);
 
   return lines.join('\n');
 }
 
-export function buildWhatsAppBillUrl(bill) {
+export function buildWhatsAppBillUrl(bill, shopProfile = SHOP_CONFIG) {
   const normalizedPhone = normalizeIndianPhone(bill.customerMobile);
   if (!normalizedPhone) {
     return { url: '', error: 'Please enter a valid 10-digit Indian mobile number.' };
   }
-  const message = buildBillSummaryText(bill);
+  const message = buildBillSummaryText(bill, shopProfile);
   const url = `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
   return { url, error: '', normalizedPhone, message };
 }

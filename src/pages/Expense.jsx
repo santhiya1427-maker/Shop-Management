@@ -38,6 +38,7 @@ export default function Expense({
   otherExpenses,
   purchaseCategories,
   otherExpenseCategories,
+  defaultExpenseType = 'Purchase',
   onAddPurchaseCategory,
   onAddOtherExpenseCategory,
   onSavePurchase,
@@ -49,7 +50,7 @@ export default function Expense({
   onClearPendingEdit,
   showToast,
 }) {
-  const [expenseType, setExpenseType] = useState('Purchase');
+  const [expenseType, setExpenseType] = useState(defaultExpenseType);
   const [purchaseForm, setPurchaseForm] = useState(createEmptyPurchase);
   const [otherForm, setOtherForm] = useState(createEmptyOtherExpense);
   const [editingTarget, setEditingTarget] = useState(null); // { type: 'purchase' | 'otherExpense', id }
@@ -197,7 +198,9 @@ export default function Expense({
     });
     setEditingTarget(null);
     setErrors({});
-    submittingRef.current = false;
+    window.setTimeout(() => {
+      submittingRef.current = false;
+    }, 300);
   };
 
   const handleOtherSubmit = (e) => {
@@ -229,7 +232,9 @@ export default function Expense({
     setOtherForm(createEmptyOtherExpense());
     setEditingTarget(null);
     setErrors({});
-    submittingRef.current = false;
+    window.setTimeout(() => {
+      submittingRef.current = false;
+    }, 300);
   };
 
   const handleConfirmDelete = () => {

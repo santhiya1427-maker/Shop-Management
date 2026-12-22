@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { FiX, FiPrinter, FiMessageCircle, FiEdit2 } from 'react-icons/fi';
 import { formatINR } from '../utils/currency';
 import { formatDate } from '../utils/dates';
@@ -5,10 +6,20 @@ import { buildWhatsAppBillUrl } from '../utils/whatsapp';
 
 export default function TransactionDetailsModal({
   record,
+  shopProfile,
   onClose,
   onEdit,
   onPrintBill,
 }) {
+  useEffect(() => {
+    if (!record) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose?.();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [record, onClose]);
+
   if (!record) return null;
 
   const isSale = record.recordType === 'sale';
@@ -16,7 +27,7 @@ export default function TransactionDetailsModal({
   const isPurchase = record.recordType === 'purchase';
   const isOtherExpense = record.recordType === 'otherExpense';
 
-  const whatsapp = isSale ? buildWhatsAppBillUrl(record) : null;
+  const whatsapp = isSale ? buildWhatsAppBillUrl(record, shopProfile) : null;
 
   const getTitle = () => {
     if (isSale) return `Sale Bill — ${record.billNumber}`;

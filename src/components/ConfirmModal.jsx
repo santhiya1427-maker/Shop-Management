@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { FiAlertTriangle, FiX } from 'react-icons/fi';
 
 export default function ConfirmModal({
@@ -9,6 +10,15 @@ export default function ConfirmModal({
   onConfirm,
   onCancel,
 }) {
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onCancel?.();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onCancel]);
+
   if (!isOpen) return null;
 
   return (

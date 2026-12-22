@@ -16,13 +16,17 @@ import { calculateDashboardSummary } from '../utils/calculations';
 import { formatINR } from '../utils/currency';
 import { compareRecordsDesc, formatDate } from '../utils/dates';
 
+import { SHOP_CONFIG } from '../config';
+
 export default function Dashboard({
   data,
+  shopProfile,
   onNavigate,
   onLoadSampleData,
   onViewRecord,
   onPrintBill,
 }) {
+  const shopName = shopProfile?.name || SHOP_CONFIG.name;
   const summary = calculateDashboardSummary(data);
 
   const recentIncome = [
@@ -80,7 +84,7 @@ export default function Dashboard({
       {isEmpty && (
         <section className="welcome-banner">
           <div>
-            <h2 className="welcome-banner__title">Welcome to your Frame Shop dashboard</h2>
+            <h2 className="welcome-banner__title">Welcome to your {shopName} dashboard</h2>
             <p className="welcome-banner__text">
               Start by adding your frame products in Inventory, then record customer sales, other income, purchases, and expenses. All totals update automatically.
             </p>

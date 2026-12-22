@@ -50,6 +50,8 @@ export default function Income({
   sales,
   otherIncomes,
   inventory,
+  shopProfile,
+  defaultIncomeType = 'Sale',
   nextBillSequence,
   onSaveSale,
   onDeleteSale,
@@ -62,7 +64,7 @@ export default function Income({
   onClearPendingEdit,
   showToast,
 }) {
-  const [incomeType, setIncomeType] = useState('Sale');
+  const [incomeType, setIncomeType] = useState(defaultIncomeType);
   const [saleForm, setSaleForm] = useState(createEmptySaleForm);
   const [otherForm, setOtherForm] = useState(createEmptyOtherIncomeForm);
   const [editingTarget, setEditingTarget] = useState(null); // { type: 'sale' | 'otherIncome', id, billNumber? }
@@ -382,7 +384,7 @@ export default function Income({
       showToast('Please complete required sale details before opening WhatsApp.', 'error');
       return;
     }
-    const { url, error } = buildWhatsAppBillUrl(buildDraftBillObject());
+    const { url, error } = buildWhatsAppBillUrl(buildDraftBillObject(), shopProfile);
     if (error || !url) {
       showToast(error || 'Unable to generate WhatsApp link.', 'error');
       return;
@@ -418,7 +420,9 @@ export default function Income({
     setOtherForm(createEmptyOtherIncomeForm());
     setEditingTarget(null);
     setErrors({});
-    submittingRef.current = false;
+    window.setTimeout(() => {
+      submittingRef.current = false;
+    }, 300);
   };
 
   const handleConfirmDelete = () => {
@@ -437,7 +441,7 @@ export default function Income({
     setDeleteTarget(null);
   };
 
-  const savedWhatsApp = lastSavedSale ? buildWhatsAppBillUrl(lastSavedSale) : null;
+  const savedWhatsApp = lastSavedSale ? buildWhatsAppBillUrl(lastSavedSale, shopProfile) : null;
   const hasActiveFilters =
     Boolean(searchQuery) ||
     typeFilter !== 'All' ||

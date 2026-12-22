@@ -1,6 +1,83 @@
-import { DEFAULT_CATEGORIES, STORAGE_KEY } from '../config.js';
+import { DEFAULT_CATEGORIES, SHOP_CONFIG, STORAGE_KEY } from '../config.js';
 import { getTodayISO } from './dates.js';
 import { createId } from './id.js';
+
+export const SHOP_PROFILE_KEY = 'ns_memory_maker_shop_profile_v1';
+export const PREFERENCES_KEY = 'ns_memory_maker_preferences_v1';
+
+export function getDefaultShopProfile() {
+  return {
+    name: SHOP_CONFIG.name,
+    tagline: SHOP_CONFIG.tagline,
+    address: SHOP_CONFIG.address,
+    phone: SHOP_CONFIG.phone,
+    email: SHOP_CONFIG.email,
+  };
+}
+
+export function loadShopProfile() {
+  const defaults = getDefaultShopProfile();
+  try {
+    const raw = window.localStorage.getItem(SHOP_PROFILE_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return defaults;
+    return {
+      name: String(parsed.name || '').trim() || defaults.name,
+      tagline: String(parsed.tagline ?? '').trim() || defaults.tagline,
+      address: String(parsed.address || '').trim() || defaults.address,
+      phone: String(parsed.phone || '').trim() || defaults.phone,
+      email: String(parsed.email || '').trim() || defaults.email,
+    };
+  } catch {
+    return defaults;
+  }
+}
+
+export function saveShopProfile(profile) {
+  try {
+    window.localStorage.setItem(SHOP_PROFILE_KEY, JSON.stringify(profile));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function getDefaultPreferences() {
+  return {
+    defaultIncomeType: 'Sale',
+    defaultExpenseType: 'Purchase',
+    compactTables: false,
+  };
+}
+
+export function loadPreferences() {
+  const defaults = getDefaultPreferences();
+  try {
+    const raw = window.localStorage.getItem(PREFERENCES_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return defaults;
+    return {
+      defaultIncomeType:
+        parsed.defaultIncomeType === 'Other Income' ? 'Other Income' : 'Sale',
+      defaultExpenseType:
+        parsed.defaultExpenseType === 'Other Expense' ? 'Other Expense' : 'Purchase',
+      compactTables: Boolean(parsed.compactTables),
+    };
+  } catch {
+    return defaults;
+  }
+}
+
+export function savePreferences(preferences) {
+  try {
+    window.localStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences));
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function getDefaultState() {
   return {

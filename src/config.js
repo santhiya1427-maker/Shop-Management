@@ -1,6 +1,9 @@
 export const SHOP_CONFIG = {
-  name: 'Frame Shop',
+  name: 'NS MEMORY MAKER',
   tagline: 'Custom Framing & Gallery Studio',
+  address: 'Dhalavaipuram, Rajapalayam, Tamil Nadu, India',
+  phone: '9360823028',
+  email: 'Memorymakerns@gmail.com',
   billPrefix: 'FS',
   currencySymbol: '₹',
 };

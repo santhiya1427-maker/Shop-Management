@@ -1,17 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   FiChevronDown,
+  FiHelpCircle,
   FiLogOut,
   FiMenu,
-  FiSettings,
-  FiSquare,
+  FiShield,
+  FiShoppingBag,
+  FiSliders,
   FiUser,
 } from 'react-icons/fi';
-import { SHOP_CONFIG } from '../config';
+import BrandMark from './BrandMark';
+import BrandWordmark from './BrandWordmark';
 
-export default function Navbar({ onOpenSidebar, onProfileAction, onLogout }) {
+export default function Navbar({
+  user,
+  onOpenSidebar,
+  onNavigate,
+  onOpenProfile,
+  onOpenSettings,
+  onOpenHelp,
+  onLogout,
+}) {
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef(null);
+  const displayName = user?.displayName || 'Shop User';
+  const email = user?.email || '';
+  const avatarInitial = displayName.charAt(0).toUpperCase() || 'U';
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -19,13 +33,27 @@ export default function Navbar({ onOpenSidebar, onProfileAction, onLogout }) {
         setProfileOpen(false);
       }
     };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setProfileOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
-  const handleProfileAction = (message) => {
+  const handleOpenProfile = () => {
     setProfileOpen(false);
-    onProfileAction?.(message);
+    onOpenProfile?.();
+  };
+
+  const handleOpenSettings = (tab = 'shop') => {
+    setProfileOpen(false);
+    onOpenSettings?.(tab);
   };
 
   return (
@@ -39,15 +67,18 @@ export default function Navbar({ onOpenSidebar, onProfileAction, onLogout }) {
         >
           <FiMenu />
         </button>
-        <div className="navbar__brand">
-          <div className="navbar__brand-logo" aria-hidden="true">
-            <FiSquare />
-          </div>
+        <button
+          type="button"
+          className="navbar__brand"
+          onClick={() => onNavigate?.('dashboard')}
+          aria-label="Go to dashboard"
+        >
+          <BrandMark size="navbar" />
           <div className="navbar__brand-text">
-            <h1 className="navbar__title">{SHOP_CONFIG.name}</h1>
+            <h1 className="navbar__title"><BrandWordmark tone="light" /></h1>
             <p className="navbar__subtitle">Daily Accounts</p>
           </div>
-        </div>
+        </button>
       </div>
 
       <div className="navbar__right" ref={profileRef}>
@@ -57,36 +88,78 @@ export default function Navbar({ onOpenSidebar, onProfileAction, onLogout }) {
           onClick={() => setProfileOpen((open) => !open)}
           aria-expanded={profileOpen}
           aria-haspopup="menu"
+          aria-label="Open account menu"
         >
-          <span className="profile-menu__avatar" aria-hidden="true">S</span>
+          <span className="profile-menu__avatar" aria-hidden="true">{avatarInitial}</span>
           <span className="profile-menu__text">
-            <strong>Shop Owner</strong>
-            <small>Administrator</small>
+            <strong>{displayName}</strong>
+            <small>{email || 'Signed in'}</small>
           </span>
           <FiChevronDown className="profile-menu__chevron" aria-hidden="true" />
         </button>
 
         {profileOpen && (
           <div className="profile-menu__dropdown" role="menu">
+            <div className="profile-menu__header">
+              <span className="profile-menu__avatar profile-menu__avatar--sm" aria-hidden="true">
+                {avatarInitial}
+              </span>
+              <div className="profile-menu__header-text">
+                <strong>{displayName}</strong>
+                <small>{email || 'Signed in'}</small>
+              </div>
+            </div>
+
             <button
               type="button"
               role="menuitem"
-              onClick={() => handleProfileAction('Profile details opened in demo mode.')}
+              onClick={handleOpenProfile}
             >
               <FiUser aria-hidden="true" />
-              <span>Profile</span>
+              <span>My Profile</span>
             </button>
             <button
               type="button"
               role="menuitem"
-              onClick={() => handleProfileAction('Account Settings will be available in a future update.')}
+              onClick={() => handleOpenSettings('shop')}
             >
-              <FiSettings aria-hidden="true" />
-              <span>Account Settings</span>
+              <FiShoppingBag aria-hidden="true" />
+              <span>Shop Details</span>
             </button>
             <button
               type="button"
               role="menuitem"
+              onClick={() => handleOpenSettings('security')}
+            >
+              <FiShield aria-hidden="true" />
+              <span>Security</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => handleOpenSettings('preferences')}
+            >
+              <FiSliders aria-hidden="true" />
+              <span>Account Preferences</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setProfileOpen(false);
+                onOpenHelp?.();
+              }}
+            >
+              <FiHelpCircle aria-hidden="true" />
+              <span>Help &amp; Support</span>
+            </button>
+
+            <div className="profile-menu__divider" role="separator" />
+
+            <button
+              type="button"
+              role="menuitem"
+              className="profile-menu__logout"
               onClick={() => {
                 setProfileOpen(false);
                 onLogout();

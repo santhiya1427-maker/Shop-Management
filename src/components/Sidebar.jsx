@@ -1,12 +1,14 @@
+import { useEffect } from 'react';
 import {
   FiGrid,
   FiTrendingUp,
   FiTrendingDown,
   FiLayers,
   FiX,
-  FiSquare,
 } from 'react-icons/fi';
 import { SHOP_CONFIG } from '../config';
+import BrandMark from './BrandMark';
+import BrandWordmark from './BrandWordmark';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: FiGrid },
@@ -16,6 +18,15 @@ const NAV_ITEMS = [
 ];
 
 export default function Sidebar({ activeSection, onNavigate, isOpen, onClose }) {
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose?.();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   const handleNavClick = (sectionId) => {
     onNavigate(sectionId);
     onClose();
@@ -33,13 +44,18 @@ export default function Sidebar({ activeSection, onNavigate, isOpen, onClose }) 
 
       <aside className={`sidebar no-print ${isOpen ? 'sidebar--open' : ''}`}>
         <div className="sidebar__brand">
-          <div className="sidebar__logo" aria-hidden="true">
-            <FiSquare />
-          </div>
-          <div className="sidebar__brand-text">
-            <span className="sidebar__shop-name">{SHOP_CONFIG.name}</span>
-            <span className="sidebar__shop-sub">Business Manager</span>
-          </div>
+          <button
+            type="button"
+            className="sidebar__brand-link"
+            onClick={() => handleNavClick('dashboard')}
+            aria-label="Go to dashboard"
+          >
+            <BrandMark size="sidebar" />
+            <div className="sidebar__brand-text">
+              <span className="sidebar__shop-name"><BrandWordmark tone="dark" /></span>
+              <span className="sidebar__shop-sub">Business Manager</span>
+            </div>
+          </button>
           <button
             type="button"
             className="sidebar__close-btn"

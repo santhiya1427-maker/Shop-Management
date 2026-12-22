@@ -2,9 +2,10 @@ import { SHOP_CONFIG } from '../config';
 import { formatINR } from '../utils/currency';
 import { formatDate } from '../utils/dates';
 
-export default function BillTemplate({ bill }) {
+export default function BillTemplate({ bill, shopProfile }) {
   if (!bill) return null;
 
+  const shop = { ...SHOP_CONFIG, ...shopProfile };
   const charges = Array.isArray(bill.additionalCharges) ? bill.additionalCharges : [];
   const chargesTotal = charges.reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
 
@@ -13,8 +14,13 @@ export default function BillTemplate({ bill }) {
       <div className="bill-sheet">
         <header className="bill-sheet__header">
           <div>
-            <h1 className="bill-sheet__shop">{SHOP_CONFIG.name}</h1>
-            <p className="bill-sheet__tagline">{SHOP_CONFIG.tagline}</p>
+            <h1 className="bill-sheet__shop">{shop.name}</h1>
+            <p className="bill-sheet__tagline">{shop.tagline}</p>
+            <p className="bill-sheet__contact">{shop.address}</p>
+            <p className="bill-sheet__contact">
+              {shop.phone}
+              {shop.email ? ` · ${shop.email}` : ''}
+            </p>
           </div>
           <div className="bill-sheet__meta">
             <p className="bill-sheet__label">CUSTOMER BILL</p>
@@ -85,7 +91,7 @@ export default function BillTemplate({ bill }) {
         </div>
 
         <footer className="bill-sheet__footer">
-          <p>Thank you for your business with {SHOP_CONFIG.name}!</p>
+          <p>Thank you for your business with {shop.name}!</p>
           <p className="bill-sheet__small">
             This is a computer-generated bill.
           </p>
