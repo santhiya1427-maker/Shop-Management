@@ -45,12 +45,25 @@ function getAuthErrorMessage(error, fallback = 'Authentication failed. Please tr
       return 'Network error. Please check your internet connection and try again.';
     case 'auth/operation-not-allowed':
       return 'Email/Password sign-in is not enabled yet. Enable it in Firebase Console → Authentication → Sign-in method.';
+    case 'auth/unauthorized-domain':
+      return 'This website domain is not authorized for Firebase Authentication. Add it in Firebase Console → Authentication → Settings → Authorized domains.';
+    case 'auth/invalid-api-key':
+    case 'auth/api-key-not-valid':
+      return 'The Firebase API key is invalid. Check the VITE_FIREBASE_* values in your Vercel project settings and redeploy.';
+    case 'auth/app-not-authorized':
+      return 'This app is not authorized to use Firebase Authentication with this API key. Check your Firebase project and API key restrictions.';
     case 'auth/missing-email':
       return 'Please enter your email address.';
     case 'auth/missing-password':
       return 'Please enter your password.';
     default:
-      if (error) console.error('Firebase Auth error:', code || error);
+      if (code.includes('api-key-not-valid')) {
+        return 'The Firebase API key is invalid. Check the VITE_FIREBASE_* values in your Vercel project settings and redeploy.';
+      }
+      if (code.includes('requests-from-referer')) {
+        return 'This domain is blocked by your Firebase API key HTTP referrer restrictions. Allow your Vercel domain in Google Cloud Console → APIs & Services → Credentials.';
+      }
+      if (error) console.error('Firebase Auth error:', code || error, error?.message || '');
       return fallback;
   }
 }
